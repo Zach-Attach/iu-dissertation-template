@@ -1,0 +1,67 @@
+% !TeX root = dissertation.tex
+% Packages and layout settings. Add your own packages at the end of this file.
+
+%%%%%%%%%% Fonts %%%%%%%%%%
+% The Graduate School recommends Arial, Bookman Old Style, Calibri, Cambria, Lucida Bright or
+% Times New Roman. TeX Gyre Termes, which looks almost the same and comes with TeX Live and
+% MiKTeX, is used where Times New Roman is not installed.
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}
+  \setmonofont[Ligatures=NoCommon]{Times New Roman}
+}{%
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures=NoCommon]
+}
+
+%%%%%%%%%% Text %%%%%%%%%%
+\usepackage[protrusion=false]{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[all]{nowidow}       % no single lines at the top or bottom of a page
+\usepackage{needspace}
+\usepackage{ragged2e}
+\usepackage{xurl}               % line breaks in long URLs
+
+%%%%%%%%%% Mathematics %%%%%%%%%%
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[retainorgcmds]{IEEEtrantools} % long formulas that break over several lines
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+
+%%%%%%%%%% Figures and tables %%%%%%%%%%
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[font={normalsize,doublespacing},margin=1pt]{caption}
+\usepackage{rotating}
+\usepackage[section]{placeins}  % keep figures and tables in their own section
+\usepackage{morefloats}
+% lscape, not pdflscape: the page stays portrait in the PDF, so the page number keeps
+% its usual position.
+\usepackage{lscape}
+
+% Let text share a page with a large figure, and avoid half-empty figure-only pages.
+\renewcommand\topfraction{.9}
+\renewcommand\bottomfraction{.8}
+\renewcommand\textfraction{.08}
+\renewcommand\floatpagefraction{.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}        % figure-only pages start at the top
+\makeatother
+
+%%%%%%%%%% Citations %%%%%%%%%%
+% Citation style is set by your department. Change style=apa to, for example,
+% style=chicago-authordate, style=mla, style=ieee or style=nature.
+\usepackage[backend=biber,style=apa]{biblatex}
+\AtBeginBibliography{\setlength{\emergencystretch}{2em}}
+
+%%%%%%%%%% Your packages %%%%%%%%%%
