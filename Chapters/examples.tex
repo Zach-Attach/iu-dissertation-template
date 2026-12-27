@@ -1,7 +1,78 @@
-% !TeX root = ../../dissertation.tex
+% !TeX root = ../dissertation.tex
 \chapter{Formatting Examples}
 \label{ch:examples}
 
-\input{Chapters/Ch2_Examples/sections/1_text}
-\input{Chapters/Ch2_Examples/sections/2_figures_and_tables}
-\input{Chapters/Ch2_Examples/sections/3_equations}
+\section{Text}
+\label{sec:text}
+
+\subsection{Headings}
+
+Sections and subsections are numbered and appear in the table of contents.
+
+\subsubsection{Third-Level Heading}
+
+Third-level headings are not numbered and do not appear in the table of contents.
+
+\subsection{Citations}
+
+A citation can stand in parentheses~\parencite{knuth1984}, or it can be part of the sentence, as in \textcite{lamport1994}. Several sources can share one citation~\parencite{knuth1984,lamport1994}, and a page number can be added~\parencite[12]{lamport1994}. Every source that you cite is listed in the bibliography automatically.
+
+\subsection{Quotations and Footnotes}
+
+Long quotations are single-spaced with wider margins:
+
+\begin{quote}
+This is a long quotation. The quote environment indents it on both sides and sets it in single spacing, as the Graduate School requires.
+\end{quote}
+
+Footnotes are numbered from 1 in each chapter.\footnote{This is a footnote.}
+
+\section{Figures and Tables}
+\label{sec:figures-and-tables}
+
+LaTeX moves figures and tables to a suitable place nearby, so refer to them by number, as in Figure~\ref{fig:example} and Table~\ref{tab:example}. Table~\ref{tab:sideways} is turned sideways, which helps when a table is too wide for the page.
+
+% The text in [ ] is the short title shown in the list of figures or tables.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{example}
+  \caption[Example Figure]{An example figure. Write the full caption here.}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption[Example Table]{An example table. Write the full caption here.}
+  \label{tab:example}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Group} & \textbf{Mean} & \textbf{Standard deviation} \\
+    \midrule
+    First  & 0.00 & 0.00 \\
+    Second & 0.00 & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{sidewaystable}
+  \centering
+  \caption[Example Sideways Table]{An example of a table turned sideways.}
+  \label{tab:sideways}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Group} & \textbf{Measure 1} & \textbf{Measure 2} & \textbf{Measure 3} & \textbf{Measure 4} \\
+    \midrule
+    First  & 0.00 & 0.00 & 0.00 & 0.00 \\
+    Second & 0.00 & 0.00 & 0.00 & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{sidewaystable}
+
+\section{Equations}
+\label{sec:equations}
+
+Equations are numbered by chapter. Equation~\ref{eq:mean} defines the sample mean:
+\begin{equation}
+  \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i .
+  \label{eq:mean}
+\end{equation}

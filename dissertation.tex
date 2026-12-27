@@ -1,57 +1,52 @@
 % !TeX program = xelatex
-%
-% Indiana University Bloomington PhD dissertation template.
-% Fill in this file first, then write in FrontMatter/, Chapters/ and BackMatter/.
-% README.md explains each setting.
+% Indiana University Bloomington PhD dissertation. Start here; see README.md for help.
+\documentclass[11pt]{iuphd}   % 11pt or 12pt
 
-%%%%%%%%%% 1. Optional pages %%%%%%%%%%
-% Put a % in front of a line to leave that page out.
-\documentclass[
-  11pt,             % 11pt or 12pt
-  copyright,        % copyright page (year is set below)
-  dedication,       % FrontMatter/dedication.tex
-  acknowledgments,  % FrontMatter/acknowledgments.tex
-  preface,          % FrontMatter/preface.tex
-]{iuphd}
-
-\input{preamble}
+% Citation style: change apa to, for example, chicago-authordate, mla, ieee or nature.
+\usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
+\graphicspath{{Figures/}}
+% Add your own packages here.
 
-%%%%%%%%%% 2. Your details %%%%%%%%%%
-\title{Your Dissertation Title: \\
-A Subtitle If You Have One}
+%%%%%%%%%% Your details %%%%%%%%%%
+\title{Your Dissertation Title: \\ A Subtitle If You Have One}
 \author{Your Full Name}
-\date{Month Year}       % when all requirements are met, not necessarily when you defend
-\copyrightyear{Year}    % year the degree is awarded; used only on the copyright page
+\department{Department of \\ Your Major}   % printed after "in the"
+\date{Month Year}             % when you meet all requirements; may be after your defense
+\copyrightyear{Year}          % when the degree is awarded
+\defensedate{Month Day, Year}
 
-% One \major for a single major, two for a double major.
-% The first argument is Department, School, College or Program.
-\major{Department}{Your First Major}
-% \major{Program}{Your Second Major}
-
-% One line per committee member, chair first. The names are printed as typed.
+% One line per committee member, chair first.
 \committeemember{First Member, Ph.D., Chair}
 \committeemember{Second Member, Ph.D.}
 \committeemember{Third Member, Ph.D.}
 \committeemember{Fourth Member, Ph.D.}
-\defensedate{Month Day, Year}
 
-%%%%%%%%%% 3. Contents %%%%%%%%%%
+%%%%%%%%%% Contents %%%%%%%%%%
+% To leave out an optional page, delete its line. Keep the others in this order.
 \begin{document}
 
-\input{FrontMatter/frontmatter}
+\maketitle
+\begin{frontmatter}
+\acceptancepage
+\copyrightpage                        % optional
+\input{FrontMatter/dedication}        % optional
+\input{FrontMatter/acknowledgments}   % optional
+\input{FrontMatter/preface}           % optional
+\input{FrontMatter/abstract}
+\tableofcontents
+\listoftables                         % only if you have tables
+\listoffigures                        % only if you have figures
+\end{frontmatter}
 
-\input{Chapters/Ch1_Introduction/ch1}
-\input{Chapters/Ch2_Examples/ch2}
-\input{Chapters/Ch3_Conclusion/ch3}
+\input{Chapters/introduction}
+\input{Chapters/examples}
+\input{Chapters/conclusion}
 
-\cleardoublepage
-\addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
-\printbibliography[title=BIBLIOGRAPHY]
+\printbibliography[heading=bibintoc,title=BIBLIOGRAPHY]
 
 \appendix
-\input{BackMatter/appendix}   % delete this line if you have no appendix
-
-\input{BackMatter/cv}         % the CV is required and comes last
+\input{BackMatter/appendix}           % optional
+\input{BackMatter/cv}
 
 \end{document}
