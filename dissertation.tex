@@ -1,15 +1,14 @@
-% !TeX program = xelatex
+% !TeX program = latexmk
 % Indiana University Bloomington PhD dissertation. Start here; see README.md for help.
 \documentclass[11pt]{iuphd}   % 11pt or 12pt
 
 % Citation style: change apa to, for example, chicago-authordate, mla, ieee or nature.
 \usepackage[backend=biber,style=apa]{biblatex}
 \addbibresource{references.bib}
-\graphicspath{{Figures/}}
-% Add your own packages here.
+% Add the packages your work needs here, such as graphicx for images.
 
 %%%%%%%%%% Your details %%%%%%%%%%
-\title{Your Dissertation Title: \\ A Subtitle If You Have One}
+\title{Your Dissertation Title}
 \author{Your Full Name}
 \department{Department of \\ Your Major}   % printed after "in the"
 \date{Month Year}             % when you meet all requirements; may be after your defense
@@ -35,12 +34,11 @@
 \input{FrontMatter/preface}           % optional
 \input{FrontMatter/abstract}
 \tableofcontents
-\listoftables                         % only if you have tables
-\listoffigures                        % only if you have figures
+% \listoftables                       % optional: remove the first % to include
+% \listoffigures                      % optional: remove the first % to include
 \end{frontmatter}
 
 \input{Chapters/introduction}
-\input{Chapters/examples}
 \input{Chapters/conclusion}
 
 \printbibliography[heading=bibintoc,title=BIBLIOGRAPHY]

@@ -2,23 +2,16 @@
 % This is LaTeX's standard report class plus the Graduate School's layout rules.
 % You should not need to edit it. Your settings are in dissertation.tex.
 
-\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\NeedsTeXFormat{LaTeX2e}[2022/06/01]
 \ProvidesClass{iuphd}[2026/12/27 Indiana University dissertations]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{report}}
 \ProcessOptions
 \LoadClass[letterpaper,11pt]{report}
 
-%%%%%%%%%% Packages %%%%%%%%%%
 \RequirePackage{setspace}
-\RequirePackage{textcase}
-\RequirePackage{amsmath}
-\RequirePackage{unicode-math}      % also loads fontspec
-\RequirePackage{graphicx}
-\RequirePackage{booktabs}
-\RequirePackage{rotating}          % sidewaystable and sidewaysfigure
-\RequirePackage[section]{placeins} % keeps figures and tables in their own section
-\RequirePackage{xurl}              % line breaks in long URLs
-\RequirePackage[font={normalsize,doublespacing},margin=1pt]{caption}
+\RequirePackage{fontspec}
+\RequirePackage[font=doublespacing]{caption}
+\RequirePackage{xurl}   % breaks long URLs so that they stay inside the margins
 
 %%%%%%%%%% Fonts %%%%%%%%%%
 % Times New Roman, or its free look-alike TeX Gyre Termes where it is not installed.
@@ -29,7 +22,6 @@
   {\newcommand\iu@font{texgyretermes}}
 \setmainfont{\iu@font}
 \setmonofont{\iu@font}[Ligatures=NoCommon]
-\setmathfont{texgyretermes-math.otf}
 
 %%%%%%%%%% Page layout %%%%%%%%%%
 % One-inch margins, double spacing, page number centered at the bottom.
@@ -56,14 +48,15 @@
 \AddToHook{env/quote/begin}{\par\setstretch{1}}
 \AddToHook{env/quotation/begin}{\par\setstretch{1}}
 \AddToHook{env/verse/begin}{\par\setstretch{1}}
-% Let text share a page with a large figure; figure-only pages start at the top.
-\renewcommand\topfraction{.9}
-\renewcommand\bottomfraction{.8}
-\renewcommand\textfraction{.08}
-\renewcommand\floatpagefraction{.85}
-\setlength\@fptop{0pt}
 
 %%%%%%%%%% Headings %%%%%%%%%%
+% All headings are the same size as the text. The Graduate School allows larger type only
+% for the title on the title page.
+\def\@part[#1]#2{%
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{\partname\hspace{2mm}\thepart}#1}%
+  {\centering\bfseries\interlinepenalty\@M \partname\space\thepart\par #2\par}\@endpart}
+\def\@spart#1{{\centering\bfseries\interlinepenalty\@M #1\par}\@endpart}
 \def\@chapter[#1]#2{%
   \refstepcounter{chapter}%
   \addcontentsline{toc}{chapter}{\protect\numberline{\@chapapp\hspace{2mm}\thechapter}#1}%
@@ -106,6 +99,7 @@
     \fi
     \par \penalty\@highpenalty
   \endgroup}
+\let\l@part\l@chapter
 
 %%%%%%%%%% Your details %%%%%%%%%%
 \newcommand*\iu@department{}
@@ -132,9 +126,9 @@
    \vskip\dimexpr 105bp-\topskip-\ht\strutbox\relax
    \vbox to \dimexpr 183.34bp+\ht\strutbox\relax{%
      \advance\leftskip 54.7bp \advance\rightskip 54.7bp
-     \strut\MakeTextUppercase{\@title}\par\vfil}}
+     \strut\MakeUppercase{\@title}\par\vfil}}
   \nointerlineskip
-  \begin{tabular}[t]{c}\@author\end{tabular}\par
+  \strut\@author\par
   \vskip 138.1bp
   Submitted to the faculty of the Graduate School in partial \\
   fulfillment of the requirements \\
@@ -184,7 +178,7 @@
   {\newpage
    \begin{center}
    \@author\par\vspace{20pt}
-   \MakeTextUppercase{\@title}\par\vspace{20pt}
+   \MakeUppercase{\@title}\par\vspace{20pt}
    \end{center}\par}
   {\newpage}
 
